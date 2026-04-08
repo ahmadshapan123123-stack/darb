@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@500;700&amp;family=Noto+Sans+Arabic:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#a3c5ff",
+                    "primary-fixed-dim": "#00d4ec",
+                    "on-surface-variant": "#9eabc8",
+                    "on-secondary-fixed": "#023467",
+                    "surface-container-lowest": "#000000",
+                    "on-primary-container": "#004d57",
+                    "on-tertiary-fixed": "#4f5051",
+                    "on-primary-fixed-variant": "#005762",
+                    "tertiary-dim": "#ebebeb",
+                    "surface-container-low": "#02132b",
+                    "secondary": "#9fc2fe",
+                    "on-background": "#dbe6ff",
+                    "on-primary-fixed": "#003840",
+                    "tertiary": "#f9f9f9",
+                    "on-surface": "#dbe6ff",
+                    "secondary-container": "#1f477b",
+                    "tertiary-container": "#ebebeb",
+                    "surface-bright": "#152c4e",
+                    "error-dim": "#d7383b",
+                    "on-tertiary-fixed-variant": "#6c6d6e",
+                    "on-error-container": "#ffa8a3",
+                    "tertiary-fixed": "#ffffff",
+                    "surface-dim": "#010e24",
+                    "on-secondary-container": "#b8d1ff",
+                    "primary-dim": "#00d4ec",
+                    "on-tertiary": "#5e5f60",
+                    "outline": "#687690",
+                    "on-primary": "#005762",
+                    "error": "#ff716c",
+                    "surface-container-high": "#0b203d",
+                    "surface-tint": "#81ecff",
+                    "surface-container": "#061934",
+                    "secondary-fixed": "#bad3ff",
+                    "surface-container-highest": "#102645",
+                    "primary-container": "#00e3fd",
+                    "inverse-on-surface": "#48556e",
+                    "primary-fixed": "#00e3fd",
+                    "inverse-primary": "#006976",
+                    "outline-variant": "#3b4861",
+                    "inverse-surface": "#f9f9ff",
+                    "surface": "#010e24",
+                    "secondary-dim": "#91b5ef",
+                    "on-tertiary-container": "#555757",
+                    "on-error": "#490006",
+                    "on-secondary-fixed-variant": "#2b5185",
+                    "surface-variant": "#102645",
+                    "tertiary-fixed-dim": "#f0f1f1",
+                    "background": "#010e24",
+                    "primary": "#81ecff",
+                    "on-secondary": "#113d70",
+                    "error-container": "#9f0519"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans", "Noto Sans Arabic"],
+                    "body": ["Inter", "Noto Sans Arabic"],
+                    "label": ["Manrope", "Noto Sans Arabic"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #010e24;
+            font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+        }
+        .glass-card {
+            background: rgba(16, 38, 69, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 70% 30%, rgba(0, 229, 255, 0.15) 0%, transparent 50%);
+        }
+        .pattern-dots {
+            background-image: radial-gradient(rgba(129, 236, 255, 0.2) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .service-card-glow {
+            box-shadow: 0 0 20px -5px rgba(129, 236, 255, 0.1);
+        }
+        .service-card-glow:hover {
+            box-shadow: 0 0 40px -5px rgba(129, 236, 255, 0.25);
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+
+        .testimonials-container::-webkit-scrollbar {
+            display: none;
+        }
+        .testimonials-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Accordion Custom Styles */
+        .faq-item input:checked ~ .faq-content {
+            max-height: 500px;
+            margin-top: 1.5rem;
+            opacity: 1;
+        }
+        .faq-item input:checked ~ label .arrow {
+            transform: rotate(180deg);
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="text-on-background selection:bg-primary selection:text-on-primary-fixed overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#010e24]/80 backdrop-blur-xl border-b border-white/5 py-2">
+<div class="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+<div class="flex justify-between items-center w-full">
+<a class="flex items-center gap-3 hover:opacity-90 transition-opacity" href="#">
+<img alt="Darb Logo" class="h-16 md:h-20 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uhY1AsAZ4ye95HPZiWYP_3XTfPgM7vKPETK2P3sKu4GQNzNyZ-YJJkeSl13hRPBYBWqWgSyq5uXv4_frTF6hCfCELWsAVaJlR2Np8TTxznA13JW-TVAEtAqB8nt-1jlUIcyFLeRWYqfAEhxrE0ifyTgLxfFLm422FPmDkQQ3pr7hnkhHhiLKM8iCWjnoMdGi_xoY_qwgzSh_iE_c4C1jtvtHss2E7Fnn63HyzSMXio6CMoDuEdvpdOJqGjavLcYTLOLTfnwoXVK"/>
+</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors tracking-wide" href="#services">خدماتنا</a>
+<a class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors tracking-wide" href="#partners">شركاء النجاح</a>
+<a class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors tracking-wide" href="#testimonials">قالوا عنا</a>
+<a class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors tracking-wide" href="#faq">الأسئلة الشائعة</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-primary text-on-primary-fixed px-8 py-3 rounded-full font-black text-sm hover:shadow-[0_0_20px_rgba(0,229,255,0.3)] hover:-translate-y-0.5 transition-all duration-300 active:scale-95">
+            ابدأ رحلتك
+        </button>
+</div>
+</div>
+</div>
+</nav>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] pt-20 pb-20 flex items-center overflow-hidden" style="margin-top: 100px;">
+<div class="absolute inset-0 hero-gradient -z-10"></div>
+<div class="absolute top-0 right-0 w-full h-full pattern-dots opacity-20 -z-10"></div>
+<div class="absolute -left-20 top-1/4 w-64 h-64 border-[24px] border-primary/5 rounded-full -z-10"></div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20 md:gap-24 items-center">
+<div class="order-2 md:order-1 space-y-12">
+<h1 class="text-5xl md:text-7xl font-black text-white !leading-[1.4] font-headline tracking-tight">
+                        خايف تبدأ وتخسر؟ <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-l from-primary to-primary-container">دربك معنا أخضر.</span>
+</h1>
+<p class="text-lg md:text-xl text-on-surface-variant !leading-[1.6] font-body max-w-xl tracking-wide">
+                        نختصر عليك مشوار طويل من الحيرة. متجر احترافي، تسويق ذكي، ونتائج ملموسة من الشهر الأول.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-6 pt-4">
+<button class="group flex items-center justify-center gap-4 bg-[#25D366] hover:bg-[#20ba5a] text-white px-12 py-6 rounded-full font-bold text-xl transition-all shadow-2xl shadow-green-500/20">
+<span class="material-symbols-outlined" data-icon="chat" data-weight="fill">chat</span>
+                            استشرنا مجانًا
+                        </button>
+</div>
+</div>
+<div class="order-1 md:order-2 relative group">
+<div class="relative z-10 rounded-[2.5rem] overflow-hidden glass-card p-6 border border-outline-variant/10 shadow-2xl">
+<img alt="Successful Saudi entrepreneur" class="w-full h-[550px] object-cover rounded-[2rem]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD5OXLSByS7gNIc1_2O-DxampyWz7bag__Exkzc-CijEH3hmGnp9IE-PPJalJGiFY1n4n4sAJlciztRQVfsGbXB3YI81_7c6LYlc96_fPL-U6AwL1pO1utN46R5EEShvZMn39IBlZqRq_A_NRGtH69WHa4SXf4YKR3CfUnMCOaJ3krQBQ_DbzjXOoPdwxX6Lo3J-6jWL5a9dHMNnAKbcYiR3Gj68CBxGbkNi8mVH-ML7N8gY5StW_AWuMN0uRqqwpfTrXKLjjkiKQ"/>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-primary/10 blur-[120px] -z-10 rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Darb Section -->
+<section class="py-40 relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center">
+<div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-10 font-label tracking-widest">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                عن درب
+            </div>
+<h2 class="text-4xl md:text-5xl font-black text-white mb-24 font-headline !leading-[1.4] tracking-tight">
+نمهد لك الطريق            </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+<div class="glass-card p-10 md:p-12 rounded-[2.5rem] border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 text-right group">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-10 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="analytics" data-weight="fill">analytics</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-6 font-headline tracking-tight">تحليل سلوك</h3>
+<p class="text-on-surface-variant font-body !leading-[1.6] tracking-normal">
+                        نعرف وش اللي يخلي العميل السعودي يضغط "شراء".
+                    </p>
+</div>
+<div class="glass-card p-10 md:p-12 rounded-[2.5rem] border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 text-right group">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-10 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="palette" data-weight="fill">palette</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-6 font-headline tracking-tight">هوية بصرية</h3>
+<p class="text-on-surface-variant font-body !leading-[1.6] tracking-normal">
+                        تصاميم تعكس فخامة براندك وتكسب الثقة.
+                    </p>
+</div>
+<div class="glass-card p-10 md:p-12 rounded-[2.5rem] border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 text-right group">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-10 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="insights" data-weight="fill">insights</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-6 font-headline tracking-tight">توسع مدروس</h3>
+<p class="text-on-surface-variant font-body !leading-[1.6] tracking-normal">
+                        خطط تسويقية مبنية على بيانات مو تخمين.
+                    </p>
+</div>
+</div>
+</div>
+<div class="absolute -right-24 top-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 blur-[120px] rounded-full"></div>
+</section>
+<!-- Our Services Section -->
+<section class="py-24 relative overflow-hidden" id="services">
+<div class="absolute inset-0 bg-[#02132b]/40 skew-y-1 origin-right -z-20"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent -z-20"></div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+<div class="text-center mb-24">
+<div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-8 font-label tracking-widest">
+                    خدماتنا
+                </div>
+<h2 class="text-4xl md:text-5xl font-black text-white font-headline !leading-[1.4] tracking-tight">
+                    الرحلة الكاملة للتاجر
+                </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-8">
+<div class="md:col-span-3 group relative">
+<div class="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[3rem]"></div>
+<div class="relative h-full bg-surface-container-high/60 backdrop-blur-md border border-white/5 p-12 md:p-14 rounded-[3rem] flex flex-col items-start gap-10 transition-all duration-500 hover:-translate-y-2 service-card-glow">
+<div class="flex w-full justify-between items-start">
+<div class="w-20 h-20 rounded-2xl bg-primary flex items-center justify-center text-on-primary-fixed shadow-2xl shadow-primary/30">
+<span class="material-symbols-outlined text-5xl" data-icon="storefront" data-weight="fill">storefront</span>
+</div>
+<span class="text-primary/20 font-black text-7xl select-none">01</span>
+</div>
+<div>
+<h3 class="text-2xl md:text-3xl font-black text-white font-headline mb-6 tracking-tight">تأسيس المتجر</h3>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] max-w-md tracking-normal">
+                                بناء تقني سريع ومتوافق مع كافة الأجهزة، مع تحسين محركات البحث وتجربة تسوق سلسة.
+                            </p>
+</div>
+</div>
+</div>
+<div class="md:col-span-3 group relative">
+<div class="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[3rem]"></div>
+<div class="relative h-full bg-surface-container-high/60 backdrop-blur-md border border-white/5 p-12 md:p-14 rounded-[3rem] flex flex-col items-start gap-10 transition-all duration-500 hover:-translate-y-2 service-card-glow">
+<div class="flex w-full justify-between items-start">
+<div class="w-20 h-20 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-5xl" data-icon="brush" data-weight="fill">brush</span>
+</div>
+<span class="text-primary/20 font-black text-7xl select-none">02</span>
+</div>
+<div>
+<h3 class="text-2xl md:text-3xl font-black text-white font-headline mb-6 tracking-tight">هوية البراند</h3>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] max-w-md tracking-normal">
+                                تصميم بصري يعكس فخامة براندك ويصنع الثقة، من الشعار وحتى ألوان المتجر.
+                            </p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 group relative">
+<div class="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[3rem]"></div>
+<div class="relative h-full bg-surface-container-high/60 backdrop-blur-md border border-white/5 p-10 md:p-12 rounded-[3rem] flex flex-col gap-8 transition-all duration-500 hover:-translate-y-2 service-card-glow">
+<div class="w-16 h-16 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="ads_click" data-weight="fill">ads_click</span>
+</div>
+<div>
+<h3 class="text-xl font-black text-white font-headline mb-4 tracking-tight">إدارة الحملات</h3>
+<p class="text-on-surface-variant font-body !leading-[1.6] tracking-normal">
+                                الوصول للعميل المستهدف بأقل تكلفة نقرة وأعلى معدل عائد.
+                            </p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 group relative">
+<div class="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[3rem]"></div>
+<div class="relative h-full bg-surface-container-high/60 backdrop-blur-md border border-white/5 p-10 md:p-12 rounded-[3rem] flex flex-col gap-8 transition-all duration-500 hover:-translate-y-2 service-card-glow">
+<div class="w-16 h-16 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="trending_up" data-weight="fill">trending_up</span>
+</div>
+<div>
+<h3 class="text-xl font-black text-white font-headline mb-4 tracking-tight">زيادة المبيعات</h3>
+<p class="text-on-surface-variant font-body !leading-[1.6] tracking-normal">
+                                تحويل الزوار لمشترين فعليين عبر تجربة مستخدم ذكية ومدروسة.
+                            </p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 group relative">
+<div class="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[3rem]"></div>
+<div class="relative h-full bg-surface-container-high/60 backdrop-blur-md border border-white/5 p-10 md:p-12 rounded-[3rem] flex flex-col gap-8 transition-all duration-500 hover:-translate-y-2 service-card-glow">
+<div class="w-16 h-16 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="hub" data-weight="fill">hub</span>
+</div>
+<div>
+<h3 class="text-xl font-black text-white font-headline mb-4 tracking-tight">ربط الأنظمة</h3>
+<p class="text-on-surface-variant font-body !leading-[1.6] tracking-normal">
+                                ربط آلي مع شركات الشحن وبوابات الدفع المحلية لضمان سير العمل.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Partners Success Section -->
+<section class="py-20 relative overflow-hidden bg-[#010e24]" id="partners">
+<div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center mb-20">
+<div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-10 font-label tracking-widest">
+                شركاء النجاح
+            </div>
+<h2 class="text-4xl md:text-5xl font-black text-white font-headline !leading-[1.4] tracking-tight">
+                عملاء ساروا على <span class="text-primary">الدرب</span>
+</h2>
+</div>
+<div class="relative flex overflow-hidden group">
+<div class="flex gap-20 py-12 animate-marquee whitespace-nowrap min-w-full items-center">
+<!-- Client 1 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="Luxury Perfume Brand Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMmLh9OaLPg96A5E1H6krsi3koBaaTL34gDoUvW7zDeQj0iYRgcoPRRGBCio6-jvwCa7Kr4AQEhif1CuZ1rr1KVZhnyp1NqVESdZbkLORrxZVPbEQbP1pFK-0VZ23lqW1MyKN65Myxd9ngW7HmVtfGYh_ayuCRb22b2Ci5RQe-yWyhA02wWc5_1RDKlLZ4Kidzdl0WSbwX_0TB-Et_d96a_xFDxE5rc1c0Ljhg0kUIjcQtLi-x0syvB7WPclNxvtSugbvBBfYoLsg"/>
+</div>
+<!-- Client 2 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="Fashion Brand Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWKMhpuO4NGD8duD2_4l0EcZofHyzR_99nxN_2ZC94LOA_Fio2Jpo4sqbjm-nF2mzAUXwJ7pUeRGh7JiNlCX5A1vyVHVL93BbTjbfa_BON5cWd2a__6FowtWnbxSwfnYNTLbaQS2a7tVqkriR3uYNNSXcJWkGXp70xEPfgsD84mIGJ92UnlLQwldu0Kzy9m9_CcRFKxQomRE_d02CjfX5IrkhNYuQOGGURuxlEx6mf3aab1AaRgHozKpbpMah1JLvJ2KdvU8zG5ow"/>
+</div>
+<!-- Client 3 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="Furniture Store Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdYuRKLTUxpq3OI9Bc9kzEWod9-vSgbFn_4td3Vhc4ilZulj-x-DziVIiEBgkvrf_kN7paKKDafy-yKvvn90plGLkKjvCY6CHd4nVlcT1RvyHEisMqYptzHnczNlCL-SB_7FYq4UTNbwC0SPfTENKRuMt9Dg3ZpiBlsrtwTVKy_o6Cyu9Oze642c-rKJ8JaLUn3qR5FTuSdGJ3B_IsJKrFYvo1gHR6y2f0MKgcGpaep2NuGRFNBd5PWplYgFL54hUo08HdEQdimL4"/>
+</div>
+<!-- Client 4 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="Retail Brand Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9foXTS-biLWOmHuPmXPf_Z_kM00PhVuB6JUB6Gyg5hBDs2mccxc6zKKmflI9HbqXMbhGL8FWLzHQ76drpC_yKT_sBdQ0JqD_bRzgHpVQGDkg9sL8XeuWoaLEdQl7VgezADpiNKStOeKX6BwXpRXlSoymiHT4fnDCJJY5eJWrl8JJwj3r-9tuyM3zGd2bp10Co743N0snR_M8tunwoqNrdDonvenXMy73mz2AoMK5lQ3_-bdfVFicocRn1-M1NOr4-LwpKcgvEHAk"/>
+</div>
+<!-- Client 5 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="E-commerce Platform Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGKODbWHMx5tqmdRaJXuRtN0Q5PbGJJ5lSuAP8iX3pAoYr3-zpxNbiqiRJSpYKFwhsI37aqLLIOARY1LM7ZPJG_DTMmQrvj7liPcLKfTxlDhgZVktYAWcpO1rKfDI1V3b3wa2WAWzhtp8KCLBZ0uHN_342ElcQ5L_oRpq2c5aKoZLGCsW7516rp8w13BVbM_Bb-FXBG0Nq7P637YOAEy6vHb8EgRdS8n73MbBTDbu4lXjdVZO0R5dfOUreoRzN4leTT-b-cvgQY8"/>
+</div>
+<!-- Client 5 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="E-commerce Platform Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGKODbWHMx5tqmdRaJXuRtN0Q5PbGJJ5lSuAP8iX3pAoYr3-zpxNbiqiRJSpYKFwhsI37aqLLIOARY1LM7ZPJG_DTMmQrvj7liPcLKfTxlDhgZVktYAWcpO1rKfDI1V3b3wa2WAWzhtp8KCLBZ0uHN_342ElcQ5L_oRpq2c5aKoZLGCsW7516rp8w13BVbM_Bb-FXBG0Nq7P637YOAEy6vHb8EgRdS8n73MbBTDbu4lXjdVZO0R5dfOUreoRzN4leTT-b-cvgQY8"/>
+</div>
+<!-- Client 5 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="E-commerce Platform Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGKODbWHMx5tqmdRaJXuRtN0Q5PbGJJ5lSuAP8iX3pAoYr3-zpxNbiqiRJSpYKFwhsI37aqLLIOARY1LM7ZPJG_DTMmQrvj7liPcLKfTxlDhgZVktYAWcpO1rKfDI1V3b3wa2WAWzhtp8KCLBZ0uHN_342ElcQ5L_oRpq2c5aKoZLGCsW7516rp8w13BVbM_Bb-FXBG0Nq7P637YOAEy6vHb8EgRdS8n73MbBTDbu4lXjdVZO0R5dfOUreoRzN4leTT-b-cvgQY8"/>
+</div>
+<!-- Client 5 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="E-commerce Platform Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGKODbWHMx5tqmdRaJXuRtN0Q5PbGJJ5lSuAP8iX3pAoYr3-zpxNbiqiRJSpYKFwhsI37aqLLIOARY1LM7ZPJG_DTMmQrvj7liPcLKfTxlDhgZVktYAWcpO1rKfDI1V3b3wa2WAWzhtp8KCLBZ0uHN_342ElcQ5L_oRpq2c5aKoZLGCsW7516rp8w13BVbM_Bb-FXBG0Nq7P637YOAEy6vHb8EgRdS8n73MbBTDbu4lXjdVZO0R5dfOUreoRzN4leTT-b-cvgQY8"/>
+</div>
+<!-- Client 5 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="E-commerce Platform Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGKODbWHMx5tqmdRaJXuRtN0Q5PbGJJ5lSuAP8iX3pAoYr3-zpxNbiqiRJSpYKFwhsI37aqLLIOARY1LM7ZPJG_DTMmQrvj7liPcLKfTxlDhgZVktYAWcpO1rKfDI1V3b3wa2WAWzhtp8KCLBZ0uHN_342ElcQ5L_oRpq2c5aKoZLGCsW7516rp8w13BVbM_Bb-FXBG0Nq7P637YOAEy6vHb8EgRdS8n73MbBTDbu4lXjdVZO0R5dfOUreoRzN4leTT-b-cvgQY8"/>
+</div>
+<!-- Client 5 -->
+<div class="shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 px-10">
+<img alt="E-commerce Platform Logo" class="h-16 md:h-24 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGKODbWHMx5tqmdRaJXuRtN0Q5PbGJJ5lSuAP8iX3pAoYr3-zpxNbiqiRJSpYKFwhsI37aqLLIOARY1LM7ZPJG_DTMmQrvj7liPcLKfTxlDhgZVktYAWcpO1rKfDI1V3b3wa2WAWzhtp8KCLBZ0uHN_342ElcQ5L_oRpq2c5aKoZLGCsW7516rp8w13BVbM_Bb-FXBG0Nq7P637YOAEy6vHb8EgRdS8n73MbBTDbu4lXjdVZO0R5dfOUreoRzN4leTT-b-cvgQY8"/>
+</div>
+</div>
+<div class="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full"></div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-24 relative overflow-hidden" id="testimonials">
+<div class="w-full px-6 md:px-12 relative z-10">
+<div class="text-center mb-24">
+<div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-10 font-label tracking-widest">
+                    قالوا عنّا
+                </div>
+<h2 class="text-4xl md:text-5xl font-black text-white font-headline tracking-tight">ثقة نعتز بها</h2>
+</div>
+<div class="relative">
+<div class="testimonials-container flex gap-10 overflow-x-auto pb-12 snap-x snap-mandatory scroll-smooth cursor-grab active:cursor-grabbing" id="testimonials">
+<!-- Testimonial 1 -->
+<div class="shrink-0 w-full md:w-[440px] snap-center">
+<div class="glass-card h-full p-12 md:p-14 rounded-[3rem] border border-outline-variant/10 flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
+<div>
+<div class="flex gap-1.5 mb-10">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] mb-12 italic tracking-normal">
+                                    "تصميم فخم، تسويق ذكي، وخدمة عملاء من درب احترافية لأبعد حد."
+                                </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="palette" data-weight="fill">palette</span>
+</div>
+<div>
+<h4 class="text-white font-bold font-headline text-lg tracking-tight">براند مكياج</h4>
+<p class="text-slate-500 text-sm tracking-wide">شريك درب</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="shrink-0 w-full md:w-[440px] snap-center">
+<div class="glass-card h-full p-12 md:p-14 rounded-[3rem] border border-outline-variant/10 flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
+<div>
+<div class="flex gap-1.5 mb-10">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] mb-12 italic tracking-normal">
+                                    "ميزة درب إنهم فاهمين السوق السعودي وعقلية المشتري هنا، وهذا اللي صنع الفرق في أرقامي."
+                                </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="card_giftcard" data-weight="fill">card_giftcard</span>
+</div>
+<div>
+<h4 class="text-white font-bold font-headline text-lg tracking-tight">متجر هدايا</h4>
+<p class="text-slate-500 text-sm tracking-wide">شريك درب</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="shrink-0 w-full md:w-[440px] snap-center">
+<div class="glass-card h-full p-12 md:p-14 rounded-[3rem] border border-outline-variant/10 flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
+<div>
+<div class="flex gap-1.5 mb-10">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] mb-12 italic tracking-normal">
+                                    "إدارة الحملات عندهم ذكية جداً، يوصلون للعميل اللي يبي يشتري فعلاً مو بس يتفرج."
+                                </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="toys" data-weight="fill">toys</span>
+</div>
+<div>
+<h4 class="text-white font-bold font-headline text-lg tracking-tight">متجر ألعاب</h4>
+<p class="text-slate-500 text-sm tracking-wide">شريك درب</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 4 -->
+<div class="shrink-0 w-full md:w-[440px] snap-center">
+<div class="glass-card h-full p-12 md:p-14 rounded-[3rem] border border-outline-variant/10 flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
+<div>
+<div class="flex gap-1.5 mb-10">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] mb-12 italic tracking-normal">
+                                    "درب اختصروا عليّ مشوار طويل من الحيرة، الحين متجري يشتغل بدقة وسهولة ما كنت أتخيلها."
+                                </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="eco" data-weight="fill">eco</span>
+</div>
+<div>
+<h4 class="text-white font-bold font-headline text-lg tracking-tight">متجر تمور</h4>
+<p class="text-slate-500 text-sm tracking-wide">شريك درب</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 5 -->
+<div class="shrink-0 w-full md:w-[440px] snap-center">
+<div class="glass-card h-full p-12 md:p-14 rounded-[3rem] border border-outline-variant/10 flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
+<div>
+<div class="flex gap-1.5 mb-10">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] mb-12 italic tracking-normal">
+                                    "كنت شايل هم التقنية، لكن مع درب لقيت فريق فاهم وش يسوي ويشرح لي كل خطوة ببساطة."
+                                </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="watch" data-weight="fill">watch</span>
+</div>
+<div>
+<h4 class="text-white font-bold font-headline text-lg tracking-tight">براند ساعات</h4>
+<p class="text-slate-500 text-sm tracking-wide">شريك درب</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 6 -->
+<div class="shrink-0 w-full md:w-[440px] snap-center">
+<div class="glass-card h-full p-12 md:p-14 rounded-[3rem] border border-outline-variant/10 flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
+<div>
+<div class="flex gap-1.5 mb-10">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="star" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant text-lg font-body !leading-[1.6] mb-12 italic tracking-normal">
+                                    "تصميم المتجر الجديد خلى العميلات يثقون فينا أكثر، مبيعاتنا تضاعفت من أول شهر إطلاق."
+                                </p>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="business_center" data-weight="fill">business_center</span>
+</div>
+<div>
+<h4 class="text-white font-bold font-headline text-lg tracking-tight">براند عبايات</h4>
+<p class="text-slate-500 text-sm tracking-wide">شريك درب</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Custom Navigation -->
+<div class="flex justify-center gap-6 mt-16">
+<button class="w-14 h-14 rounded-full border border-primary/20 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary-fixed transition-all" onclick="document.querySelector('.testimonials-container').scrollBy({left: 440, behavior: 'smooth'})">
+<span class="material-symbols-outlined text-2xl">arrow_forward_ios</span>
+</button>
+<button class="w-14 h-14 rounded-full border border-primary/20 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary-fixed transition-all" onclick="document.querySelector('.testimonials-container').scrollBy({left: -440, behavior: 'smooth'})">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Us Section -->
+<section class="py-44 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 -skew-y-3 origin-left -z-20"></div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center">
+<div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-12 font-label tracking-widest">
+                لماذا نحن؟
+            </div>
+<h2 class="text-4xl md:text-6xl font-black text-white !leading-[1.4] font-headline mb-12 max-w-4xl mx-auto tracking-tight">
+                نحن نبقى حتى <br/> <span class="text-primary">تجيء الأرقام.</span>
+</h2>
+<p class="text-xl md:text-2xl text-on-surface-variant !leading-[1.8] font-body max-w-4xl mx-auto tracking-normal">
+                لا نبيعك باقة ونختفي. لا نرسل لك تقريراً بمصطلحات ما تفهمها. ولا نلومك إذا ما نجحت الحملة. نجاحك هو معيار نجاحنا وهذا يجعلنا نفكر بطريقة مختلفة من اليوم الأول.
+            </p>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-24 relative overflow-hidden bg-[#010e24]" id="faq">
+<div class="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
+<div class="text-center mb-24">
+<div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-10 font-label tracking-widest">
+                    الأسئلة الشائعة
+                </div>
+<h2 class="text-3xl md:text-5xl font-black text-white font-headline !leading-[1.4] tracking-tight">إجابات تهمك قبل البدء</h2>
+</div>
+<div class="space-y-6">
+<!-- Q1 -->
+<div class="faq-item glass-card border border-outline-variant/10 rounded-3xl overflow-hidden">
+<input class="hidden" id="faq-1" type="checkbox"/>
+<label class="flex justify-between items-center p-8 md:p-10 cursor-pointer select-none" for="faq-1">
+<span class="text-lg md:text-xl font-bold text-white font-headline tracking-tight">متجري متى يجهز وأبدأ أبيع؟</span>
+<span class="material-symbols-outlined text-primary arrow transition-transform duration-300 text-3xl">expand_more</span>
+</label>
+<div class="faq-content px-8 md:px-10 pb-10">
+<p class="text-on-surface-variant font-body !leading-[1.6] text-lg tracking-normal">
+                            خلال أيام معدودة يكون متجرك جاهز للاستلام والانطلاق؛ لأننا نقدر قيمة الوقت في التجارة.
+                        </p>
+</div>
+</div>
+<!-- Q2 -->
+<div class="faq-item glass-card border border-outline-variant/10 rounded-3xl overflow-hidden">
+<input class="hidden" id="faq-2" type="checkbox"/>
+<label class="flex justify-between items-center p-8 md:p-10 cursor-pointer select-none" for="faq-2">
+<span class="text-lg md:text-xl font-bold text-white font-headline tracking-tight">هل لازم ميزانية خرافية للإعلانات عشان أنجح؟</span>
+<span class="material-symbols-outlined text-primary arrow transition-transform duration-300 text-3xl">expand_more</span>
+</label>
+<div class="faq-content px-8 md:px-10 pb-10">
+<p class="text-on-surface-variant font-body !leading-[1.6] text-lg tracking-normal">
+                            أبداً، السر مو في 'كم تصرف' بل 'كيف تصرف'. استراتيجيتنا تركز على الوصول للعميل الصح بأقل تكلفة.
+                        </p>
+</div>
+</div>
+<!-- Q3 -->
+<div class="faq-item glass-card border border-outline-variant/10 rounded-3xl overflow-hidden">
+<input class="hidden" id="faq-3" type="checkbox"/>
+<label class="flex justify-between items-center p-8 md:p-10 cursor-pointer select-none" for="faq-3">
+<span class="text-lg md:text-xl font-bold text-white font-headline tracking-tight">وش يضمن لي إن مبيعاتي بتزيد معكم؟</span>
+<span class="material-symbols-outlined text-primary arrow transition-transform duration-300 text-3xl">expand_more</span>
+</label>
+<div class="faq-content px-8 md:px-10 pb-10">
+<p class="text-on-surface-variant font-body !leading-[1.6] text-lg tracking-normal">
+                            نضمن لك بناء "بيئة بيع" احترافية وتقليل الهدر، والنتائج والأرقام هي اللي تحكم في النهاية.
+                        </p>
+</div>
+</div>
+<!-- Q4 -->
+<div class="faq-item glass-card border border-outline-variant/10 rounded-3xl overflow-hidden">
+<input class="hidden" id="faq-4" type="checkbox"/>
+<label class="flex justify-between items-center p-8 md:p-10 cursor-pointer select-none" for="faq-4">
+<span class="text-lg md:text-xl font-bold text-white font-headline tracking-tight">هل تربطون لي المتجر مع شركات الشحن والدفع؟</span>
+<span class="material-symbols-outlined text-primary arrow transition-transform duration-300 text-3xl">expand_more</span>
+</label>
+<div class="faq-content px-8 md:px-10 pb-10">
+<p class="text-on-surface-variant font-body !leading-[1.6] text-lg tracking-normal">
+                            طبعاً، نربط لك (مدى، أبل باي، تمارا) وشركات الشحن اللي تناسبك عشان يوصل طلبك لعميلك بضغطة زر.
+                        </p>
+</div>
+</div>
+<!-- Q5 -->
+<div class="faq-item glass-card border border-outline-variant/10 rounded-3xl overflow-hidden">
+<input class="hidden" id="faq-5" type="checkbox"/>
+<label class="flex justify-between items-center p-8 md:p-10 cursor-pointer select-none" for="faq-5">
+<span class="text-lg md:text-xl font-bold text-white font-headline tracking-tight">لو صارت مشكلة تقنية في المتجر، وش أسوي؟</span>
+<span class="material-symbols-outlined text-primary arrow transition-transform duration-300 text-3xl">expand_more</span>
+</label>
+<div class="faq-content px-8 md:px-10 pb-10">
+<p class="text-on-surface-variant font-body !leading-[1.6] text-lg tracking-normal">
+                            فريق "درب" معك؛ تواصل معنا واتساب وبنحلها لك في أسرع وقت، ما بنخليك لوحدك.
+                        </p>
+</div>
+</div>
+<!-- Q6 -->
+<div class="faq-item glass-card border border-outline-variant/10 rounded-3xl overflow-hidden">
+<input class="hidden" id="faq-6" type="checkbox"/>
+<label class="flex justify-between items-center p-8 md:p-10 cursor-pointer select-none" for="faq-6">
+<span class="text-lg md:text-xl font-bold text-white font-headline tracking-tight">ليش أختاركم وما أروح لشركة ثانية أرخص؟</span>
+<span class="material-symbols-outlined text-primary arrow transition-transform duration-300 text-3xl">expand_more</span>
+</label>
+<div class="faq-content px-8 md:px-10 pb-10">
+<p class="text-on-surface-variant font-body !leading-[1.6] text-lg tracking-normal">
+                            لأننا شركاء نجاح مو مجرد منفذين. الرخيص غالباً يكلفك "فرص ضايعة" وميزانية إعلانية تروح هدر.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Us Section -->
+<section class="py-24 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 skew-y-3 origin-right -z-10"></div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="space-y-12">
+<div class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm font-label tracking-widest">
+                        اتصل بنا
+                    </div>
+<h2 class="text-4xl md:text-6xl font-black text-white !leading-[1.4] font-headline tracking-tight">
+                        دربك صار جاهز.. <br/> <span class="text-primary">باقي تبدأ.</span>
+</h2>
+<p class="text-xl text-on-surface-variant !leading-[1.6] font-body max-w-lg tracking-normal">
+                        10 دقائق من وقتك اليوم قد تكون نقطة التحول في حياتك التجارية. لا تدع الفرصة تفوتك.
+                    </p>
+<div class="flex items-center gap-6 p-6 rounded-3xl glass-card border border-outline-variant/10 w-fit">
+<div class="w-16 h-16 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#25D366]">
+<span class="material-symbols-outlined text-3xl" data-icon="chat" data-weight="fill">chat</span>
+</div>
+<div>
+<div class="text-white font-bold font-headline text-lg tracking-tight">متاحون الآن</div>
+<div class="text-slate-500 text-sm tracking-wide">استشارة فورية عبر واتساب</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-10 md:p-14 rounded-[3.5rem] border border-outline-variant/20 shadow-2xl relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 blur-[60px] rounded-full"></div>
+<form class="space-y-8 relative z-10">
+<div class="space-y-3">
+<label class="text-white font-bold text-sm px-2 tracking-wide">الاسم بالكامل</label>
+<input class="w-full bg-[#010e24]/60 border border-outline-variant/20 rounded-2xl px-8 py-5 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="أدخل اسمك" type="text"/>
+</div>
+<div class="space-y-3">
+<label class="text-white font-bold text-sm px-2 tracking-wide">رقم الجوال</label>
+<input class="w-full bg-[#010e24]/60 border border-outline-variant/20 rounded-2xl px-8 py-5 text-white focus:outline-none focus:border-primary/50 transition-colors text-right" placeholder="05xxxxxxxx" type="tel"/>
+</div>
+<div class="space-y-3">
+<label class="text-white font-bold text-sm px-2 tracking-wide">نوع النشاط التجاري</label>
+<input class="w-full bg-[#010e24]/60 border border-outline-variant/20 rounded-2xl px-8 py-5 text-white focus:outline-none focus:border-primary/50 transition-colors" placeholder="مثلاً: عطور، أزياء، إلكترونيات" type="text"/>
+</div>
+<button class="w-full group flex items-center justify-center gap-4 bg-[#25D366] hover:bg-[#20ba5a] text-white px-8 py-6 rounded-2xl font-bold text-xl transition-all shadow-2xl shadow-green-500/20 mt-6">
+<span class="material-symbols-outlined" data-icon="chat" data-weight="fill">chat</span>
+                            تواصل معنا الآن
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="w-full relative overflow-hidden bg-[#010e24] border-t border-white/5">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col items-center gap-6">
+<a class="flex items-center gap-3 hover:opacity-90 transition-opacity" href="#">
+<img alt="Darb Logo" class="h-16 md:h-20 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uhY1AsAZ4ye95HPZiWYP_3XTfPgM7vKPETK2P3sKu4GQNzNyZ-YJJkeSl13hRPBYBWqWgSyq5uXv4_frTF6hCfCELWsAVaJlR2Np8TTxznA13JW-TVAEtAqB8nt-1jlUIcyFLeRWYqfAEhxrE0ifyTgLxfFLm422FPmDkQQ3pr7hnkhHhiLKM8iCWjnoMdGi_xoY_qwgzSh_iE_c4C1jtvtHss2E7Fnn63HyzSMXio6CMoDuEdvpdOJqGjavLcYTLOLTfnwoXVK"/>
+</a>
+<div class="text-slate-500 text-sm font-body tracking-wide">
+جميع الحقوق محفوظة © 2026    </div>
+</div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent blur-md"></div>
+</footer>
+<script>
+    // Horizontal scroll with mouse drag
+    const slider = document.querySelector('.testimonials-container');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    slider.addEventListener('mousedown', (e) => {
+        isDown = true;
+        slider.classList.add('active');
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+    });
+    slider.addEventListener('mouseleave', () => {
+        isDown = false;
+        slider.classList.remove('active');
+    });
+    slider.addEventListener('mouseup', () => {
+        isDown = false;
+        slider.classList.remove('active');
+    });
+    slider.addEventListener('mousemove', (e) => {
+        if(!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2;
+        slider.scrollLeft = scrollLeft - walk;
+    });
+
+    const faqInputs = document.querySelectorAll('.faq-item input');
+    faqInputs.forEach(input => {
+        input.addEventListener('change', () => {
+            if (input.checked) {
+                faqInputs.forEach(other => {
+                    if (other !== input) other.checked = false;
+                });
+            }
+        });
+    });
+</script>
+</body></html>
